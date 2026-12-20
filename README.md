@@ -2,13 +2,19 @@
 
 A visual page builder for Laravel, built as a Filament plugin.
 
+[![Plumb score](https://plumbphp.dev/badges/safi/filament-atelier/composite.svg)](https://plumbphp.dev/packages/safi/filament-atelier)
+[![Plumb security score](https://plumbphp.dev/badges/safi/filament-atelier/security.svg)](https://plumbphp.dev/packages/safi/filament-atelier)
+[![Plumb maintenance score](https://plumbphp.dev/badges/safi/filament-atelier/maintenance.svg)](https://plumbphp.dev/packages/safi/filament-atelier)
+[![Plumb ecosystem score](https://plumbphp.dev/badges/safi/filament-atelier/ecosystem.svg)](https://plumbphp.dev/packages/safi/filament-atelier)
+[![Scanned by Plumb](https://plumbphp.dev/badges/safi/filament-atelier/scanned.svg)](https://plumbphp.dev/packages/safi/filament-atelier)
+
 [![Watch the demo: Laravel + FilamentPHP, my new page builder project](https://img.youtube.com/vi/vBIgCQhKWfc/maxresdefault.jpg)](https://www.youtube.com/watch?v=vBIgCQhKWfc)
 
 A developer defines the sections in code. The client builds pages from them in a full-screen editor, and sees the real page render as they type. The public site stays server-rendered Blade, multi-language, and fast.
 
 ## Status
 
-**1.2.0.** In use on client sites, and the public API is named below: it will not move inside 1.x. Read "Not built yet" before you promise anything to a client.
+**1.2.1.** In use on client sites, and the public API is named below: it will not move inside 1.x. Read "Not built yet" before you promise anything to a client.
 
 The package is the repository root. `example/` is a Laravel 13 app that installs it for testing, and `Docs/` holds the spec. Both are export-ignored, so `composer require` pulls the package and nothing else.
 

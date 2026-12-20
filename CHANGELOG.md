@@ -8,6 +8,19 @@ breaks is called out under **Breaking** with what to do about it.
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-20
+
+Package code is the same as 1.2.0. No migration, no config change, nothing to re-publish.
+
+### Added
+
+- Plumb score badges in the README.
+
+### Security
+
+- Releases are now immutable on GitHub, starting with this one. Once one is
+  published, its tag can't be moved and its assets can't be changed.
+
 ## [1.2.0] - 2026-11-25
 
 The panel in French and Arabic, with a builder that runs right to left.
@@ -852,7 +865,8 @@ the reason the plugin exists.
   Packagist read `composer.json` from the root, and nothing could install it from a
   subdirectory.
 
-[unreleased]: https://github.com/Abdulkader-Safi/filament-atelier/compare/v1.2.0...HEAD
+[unreleased]: https://github.com/Abdulkader-Safi/filament-atelier/compare/v1.2.1...HEAD
+[1.2.1]: https://github.com/Abdulkader-Safi/filament-atelier/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/Abdulkader-Safi/filament-atelier/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/Abdulkader-Safi/filament-atelier/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/Abdulkader-Safi/filament-atelier/compare/v0.5.0...v1.0.0
