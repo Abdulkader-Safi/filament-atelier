@@ -27,6 +27,7 @@ use Safi\Atelier\Filament\Pages\PageEditor;
 use Safi\Atelier\Filament\Resources\PageResource\Pages\EditPageSettings;
 use Safi\Atelier\Filament\Resources\PageResource\Pages\ListPages;
 use Safi\Atelier\LayoutRegistry;
+use Safi\Atelier\Media;
 use Safi\Atelier\Models\Page;
 use Safi\Atelier\PageType;
 use Safi\Atelier\PageTypeRegistry;
@@ -194,9 +195,8 @@ class PageResource extends Resource
                     ->maxLength(180)
                     ->helperText(__('filament-atelier::atelier.resources.page.fields.meta_description_help')),
 
-                FileUpload::make("seo.{$code}.og_image")
+                Media::images(FileUpload::make("seo.{$code}.og_image"))
                     ->label(__('filament-atelier::atelier.resources.page.fields.og_image'))
-                    ->image()
                     ->disk(config('atelier.media.disk'))
                     ->directory(config('atelier.media.directory').'/og')
                     // A share image a crawler cannot read is not a share

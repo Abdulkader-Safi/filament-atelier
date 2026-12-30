@@ -224,7 +224,10 @@ Three surfaces describe this plugin: the wiki, `docs.md` in the package, and the
       `composer update`, `vendor:publish --tag=filament-atelier-migrations`, `migrate`,
       `filament:assets`. Two of the last three releases needed the asset step and it lived
       only in a changelog entry.
-- [ ] **`SECURITY.md`'s supported-versions table still lists only `0.1.x`.** It needs the
+- [x] **`SECURITY.md`'s supported-versions table still lists only `0.1.x`.** Fixed for 1.2.3:
+      latest 1.x release only, no backports.
+
+      Original note: it needs the
       current line now and a `1.x` line at the tag, plus a decision on whether 1.x gets
       backported fixes or whether upgrading stays the fix path.
 - [ ] `CONTRIBUTING.md` and issue templates, if the package is genuinely public. Skip both
@@ -266,7 +269,9 @@ that file was written and are not blocked now: the sitemap and the JSON-LD graph
   `Renderer.php` uses a literal template with the user string passed as escaped data, so the
   standing ban holds.
 
-- [ ] **Guard the URI scheme on link fields.** Medium severity, the one to fix first.
+- [x] **Guard the URI scheme on link fields.** Fixed 13 Sep 2026 for 1.0.0 by `Url::safe()`.
+
+      Original note: medium severity, the one to fix first.
       `cta_url` on the hero and CTA blocks and a menu item's URL go straight into an `href`
       in `blocks/hero.blade.php`, `blocks/cta.blade.php` and `partials/menu-items.blade.php`.
       Blade escaping stops attribute breakout and does nothing about the scheme, so
@@ -281,7 +286,7 @@ that file was written and are not blocked now: the sitemap and the JSON-LD graph
 
 - [x] **Make `{!! $body !!}` in `blocks/rich-text.blade.php` safe in Atelier rather than in
       a dependency.** Fixed 30 Dec 2026: the view runs the body through `Str::sanitizeHtml()`.
-      `$tree` is still not `#[Locked]`.
+      `$tree` is `#[Locked]` as of 1.2.3, in the builder and the menu manager.
 
       Original note: it is safe today only because Filament's `RichEditorStateCast`
       round-trips the value through TipTap, which rebuilds it from registered nodes with

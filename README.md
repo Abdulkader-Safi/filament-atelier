@@ -14,7 +14,7 @@ A developer defines the sections in code. The client builds pages from them in a
 
 ## Status
 
-**1.2.2.** In use on client sites, and the public API is named below: it will not move inside 1.x. Read "Not built yet" before you promise anything to a client.
+**1.2.3.** In use on client sites, and the public API is named below: it will not move inside 1.x. Read "Not built yet" before you promise anything to a client.
 
 The package is the repository root. `example/` is a Laravel 13 app that installs it for testing, and `Docs/` holds the spec. Both are export-ignored, so `composer require` pulls the package and nothing else.
 
@@ -169,7 +169,7 @@ Semantic versioning, and this is the surface it applies to. Anything not listed 
 | `Safi\Atelier\PageType` | The interface a page type implements, and `BasePageType`'s defaults |
 | `Safi\Atelier\AtelierPlugin` | `blocks()`, `pageTypes()`, `layouts()`, `menuLocations()`, `menuSources()`, `sitemap()`, `experimental()` |
 | `Safi\Atelier\Models\Page` | `draft()`, `published()`, `publish()`, `unpublish()`, `slug()`, `setSlugs()`, `url()`, `data()`, `children()`, `seo()`, `isPublished()` |
-| `Safi\Atelier\Media` | `upload()` and `url()` |
+| `Safi\Atelier\Media` | `upload()`, `images()` and `url()` |
 | `Safi\Atelier\Url` | `safe()`, for a client-supplied URL going into an `href` |
 | `Safi\Atelier\Tokens` | `options()`, `resolve()`, `all()` |
 | `Safi\Atelier\MenuSource` | The interface, and `Menu::treeFor()`, `Menu::label()`, `Menu::url()` |

@@ -53,8 +53,8 @@ it('falls back rather than 500ing when the layout was removed from the panel', f
 it('previews through the same layout the public page uses', function () {
     $page = layoutPage('docs');
 
-    $url = URL::signedRoute(
-        'atelier.preview',
+    $url = URL::temporarySignedRoute(
+        'atelier.preview', now()->addHour(),
         ['page' => $page->getKey(), 'locale' => 'en'],
         absolute: false,
     );

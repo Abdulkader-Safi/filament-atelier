@@ -8,6 +8,35 @@ breaks is called out under **Breaking** with what to do about it.
 
 ## [Unreleased]
 
+## [1.2.3] - 2026-12-30
+
+A security fix for image uploads. Update every site.
+
+```bash
+composer update safi/filament-atelier
+php artisan view:clear     # needed when coming from 1.2.1 or earlier
+```
+
+No migration, no config change. Your own `FileUpload` fields need a one-line change, below.
+
+### Security
+
+- Image fields check the file on the server and accept only JPEG, PNG, GIF, WebP and AVIF.
+  Before, the builder saved any file a panel user sent, under its own extension, to the
+  public disk. The stored extension now comes from the file's contents.
+- The builder's own preview link expires. Preview links signed without an expiry by earlier
+  versions stop working.
+- The block tree and the menu tree can no longer be set from the browser.
+
+### Added
+
+- `Media::images()`, the same image check for a `FileUpload` of your own. Use it in place of
+  `->image()` in any block or page type.
+
+### Changed
+
+- SVG uploads are refused, logos included. SVGs already uploaded keep working.
+
 ## [1.2.2] - 2026-12-30
 
 A security fix for the rich text block. Update every site.
@@ -883,7 +912,8 @@ the reason the plugin exists.
   Packagist read `composer.json` from the root, and nothing could install it from a
   subdirectory.
 
-[unreleased]: https://github.com/Abdulkader-Safi/filament-atelier/compare/v1.2.2...HEAD
+[unreleased]: https://github.com/Abdulkader-Safi/filament-atelier/compare/v1.2.3...HEAD
+[1.2.3]: https://github.com/Abdulkader-Safi/filament-atelier/compare/v1.2.2...v1.2.3
 [1.2.2]: https://github.com/Abdulkader-Safi/filament-atelier/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/Abdulkader-Safi/filament-atelier/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/Abdulkader-Safi/filament-atelier/compare/v1.1.0...v1.2.0

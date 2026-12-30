@@ -200,20 +200,20 @@ it('rejects an unsigned preview url', function () {
 });
 
 it('serves a signed preview with noindex', function () {
-    get(URL::signedRoute('atelier.preview', ['page' => $this->page->getKey(), 'locale' => 'en'], absolute: false))
+    get(URL::temporarySignedRoute('atelier.preview', now()->addHour(), ['page' => $this->page->getKey(), 'locale' => 'en'], absolute: false))
         ->assertOk()
         ->assertHeader('X-Robots-Tag', 'noindex, nofollow')
         ->assertSee('data-atelier-canvas', escape: false);
 });
 
 it('404s on an unknown locale', function () {
-    get(URL::signedRoute('atelier.preview', ['page' => $this->page->getKey(), 'locale' => 'fr'], absolute: false))
+    get(URL::temporarySignedRoute('atelier.preview', now()->addHour(), ['page' => $this->page->getKey(), 'locale' => 'fr'], absolute: false))
         ->assertNotFound();
 });
 
 it('accepts a relative signature regardless of host', function () {
-    $url = URL::signedRoute(
-        'atelier.preview',
+    $url = URL::temporarySignedRoute(
+        'atelier.preview', now()->addHour(),
         ['page' => $this->page->getKey(), 'locale' => 'en'],
         absolute: false,
     );

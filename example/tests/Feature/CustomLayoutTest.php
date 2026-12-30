@@ -76,8 +76,8 @@ it('keeps the preview noindex when a host app supplies the layout', function () 
     $page = seoPage();
 
     // The route validates a relative signature, so the link has to be one.
-    $url = URL::signedRoute(
-        'atelier.preview',
+    $url = URL::temporarySignedRoute(
+        'atelier.preview', now()->addHour(),
         ['page' => $page->getKey(), 'locale' => 'en'],
         absolute: false,
     );

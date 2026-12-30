@@ -69,18 +69,3 @@ it('keeps the formatting the rich editor produces', function (string $block) {
 
     expect(get('/rich-text')->assertOk()->getContent())->toContain($body);
 })->with('rich text blocks');
-
-it('cannot be bypassed by a crafted editor request', function () {
-    app(BlockRegistry::class)->register(RichTextBlock::class);
-    actingAs(User::factory()->create());
-
-    $page = richTextPage('<p>Before</p>');
-
-    // Livewire state is client-controlled, so skip the rich editor entirely.
-    Livewire::test(PageEditor::class, ['record' => $page->getKey()])
-        ->set('tree.0.attributes.body.en', '<p>After</p><script>alert("xss-tag")</script>')
-        ->call('duplicateBlock', 'b_text')
-        ->call('publish');
-
-    get('/rich-text')->assertOk()->assertSee('After')->assertDontSee('xss-tag', escape: false);
-});

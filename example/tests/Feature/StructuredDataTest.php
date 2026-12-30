@@ -138,8 +138,8 @@ it('cannot be escaped out of by a client typing markup', function () {
 it('emits nothing in the preview', function () {
     $page = schemaPage();
 
-    $url = URL::signedRoute(
-        'atelier.preview',
+    $url = URL::temporarySignedRoute(
+        'atelier.preview', now()->addHour(),
         ['page' => $page->getKey(), 'locale' => 'en'],
         absolute: false,
     );

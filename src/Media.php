@@ -7,6 +7,7 @@ namespace Safi\Atelier;
 use Filament\Forms\Components\FileUpload;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Safi\Atelier\Filament\Pages\PageEditor;
 
 /**
@@ -16,12 +17,46 @@ use Safi\Atelier\Filament\Pages\PageEditor;
  */
 class Media
 {
+    /**
+     * What an image field accepts, and the extension each is stored with.
+     *
+     * No SVG: it can carry script, and it runs when the file is opened directly.
+     */
+    public const TYPES = [
+        'image/jpeg' => 'jpg',
+        'image/png' => 'png',
+        'image/gif' => 'gif',
+        'image/webp' => 'webp',
+        'image/avif' => 'avif',
+    ];
+
+    /**
+     * Limit an upload field to real images. Use it in place of `->image()`.
+     *
+     * Checked while saving because the builder never validates its form, so
+     * the accepted types alone only stop the browser. The extension comes from
+     * the file's contents: the uploaded name is the client's word, and
+     * `photo.php` with a GIF header passes a type check.
+     */
+    public static function images(FileUpload $field): FileUpload
+    {
+        return $field
+            ->acceptedFileTypes(array_keys(self::TYPES))
+            ->getUploadedFileNameForStorageUsing(
+                fn (TemporaryUploadedFile $file): string => Str::random(40).'.'.self::TYPES[$file->getMimeType()],
+            )
+            ->saveUploadedFileUsing(
+                fn (FileUpload $component, TemporaryUploadedFile $file): ?string => isset(self::TYPES[$file->getMimeType()])
+                    ? $component->saveUploadedFile($file)
+                    : null,
+            );
+    }
+
     /** A file upload field wired to the configured disk. */
     public static function upload(string $name, string $label): FileUpload
     {
-        return FileUpload::make($name)
+        return static::images(FileUpload::make($name))
             ->label($label)
-            ->image()
             ->disk(config('atelier.media.disk'))
             ->directory(config('atelier.media.directory'))
             ->visibility('public')
