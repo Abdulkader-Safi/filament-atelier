@@ -9,6 +9,7 @@ use Filament\Panel;
 use Filament\Schemas\Schema;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
+use Livewire\Attributes\Locked;
 use Safi\Atelier\Block;
 use Safi\Atelier\BlockRegistry;
 use Safi\Atelier\Filament\Resources\PageResource;
@@ -35,7 +36,8 @@ class PageEditor extends FilamentPage
 
     public Page $page;
 
-    /** The working block tree. Mirrors draft_content. */
+    /** The working block tree. Mirrors draft_content. Locked: only the server writes it. */
+    #[Locked]
     public array $tree = [];
 
     public ?string $selectedId = null;
@@ -318,7 +320,10 @@ class PageEditor extends FilamentPage
 
     public function getPreviewUrlProperty(): string
     {
-        return URL::signedRoute('atelier.preview', [
+        // Expiry is counted from midnight, not from now. A new expiry is a new
+        // URL, and a new URL on every render reloads the iframe and loses the
+        // editor's scroll position. This way it changes once a day.
+        return URL::temporarySignedRoute('atelier.preview', now()->startOfDay()->addDays(2), [
             'page' => $this->page->getKey(),
             'locale' => $this->locale,
         ], absolute: false);

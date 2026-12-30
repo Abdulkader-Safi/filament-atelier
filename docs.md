@@ -238,7 +238,7 @@ AtelierPlugin::make()->blocks([
 1. **`->live(debounce: 400)` is what makes the preview update as you type.** A field without it only refreshes when focus leaves it. This is the most common "why isn't the preview updating".
 2. **Put `{{ $shared }}` on the outer element**, usually as `$shared->class([...])`. It carries the block id that click-to-select needs and the styles from any control the block declared in `supports()`. Write `data-atelier-block="{{ $id }}"` by hand instead and the block still works, it just never gets the shared controls.
 3. **`translatable()` fields are stored as `{"en": "...", "ar": "..."}`.** Everything else is shared across locales. Repeaters can be translatable too, and then the whole list is per locale.
-4. **Use `Media::upload()` in the schema and `Media::url()` in the view.** Never call `Storage::url()` yourself. `FileUpload` state is not reliably a string: it is an array keyed by uuid while editing and `[]` when empty, and `Media::url()` is where that is handled.
+4. **Use `Media::upload()` in the schema and `Media::url()` in the view.** It takes JPEG, PNG, GIF, WebP and AVIF, not SVG. On a `FileUpload` of your own, wrap it in `Media::images()` instead of calling `->image()`: the builder doesn't run form validation, so `->image()` alone checks nothing on the server. Never call `Storage::url()` yourself. `FileUpload` state is not reliably a string: it is an array keyed by uuid while editing and `[]` when empty, and `Media::url()` is where that is handled.
 5. **Reference design tokens, not literal colours.** A field storing `{"token": "color.primary"}` is resolved to `var(--atelier-color-primary)` before your view runs, so changing the token changes every page using it.
 
 ### What the view receives

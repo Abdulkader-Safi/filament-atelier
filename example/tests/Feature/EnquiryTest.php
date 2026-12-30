@@ -235,7 +235,7 @@ it('shows the pricing table in the editor preview, not just on the public page',
     ]]]);
 
     // The same render path the public page uses, with the draft as its data.
-    get(URL::signedRoute('atelier.preview', ['page' => $service->getKey(), 'locale' => 'en'], absolute: false))
+    get(URL::temporarySignedRoute('atelier.preview', now()->addHour(), ['page' => $service->getKey(), 'locale' => 'en'], absolute: false))
         ->assertOk()
         ->assertSee('Pick a package')
         ->assertSee('Villa')

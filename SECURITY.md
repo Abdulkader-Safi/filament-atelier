@@ -23,11 +23,12 @@ If you have not heard back in a week, send a follow-up. Mail gets lost.
 
 ## Supported versions
 
-While the package is below 1.0.0, only the latest release gets fixes. There are no backports to earlier 0.x tags, so upgrading is the fix path.
+Only the latest release gets fixes. There are no backports, so upgrading is the fix path. Minor and patch releases in 1.x do not break the public API.
 
 | Version | Supported |
 | ------- | --------- |
-| 0.1.x   | Yes, latest patch only |
+| 1.x     | Yes, latest release only |
+| 0.x     | No |
 
 ## Scope
 

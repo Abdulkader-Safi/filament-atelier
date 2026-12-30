@@ -192,7 +192,7 @@ Three things worth knowing:
 
 - **`->live(debounce: 400)` is what makes the preview update as you type.** A field without it only refreshes the preview when focus leaves.
 - **`translatable()` fields are stored as `{"en": "...", "ar": "..."}`.** Everything else is shared across locales. Repeaters can be translatable too; the whole list is then per locale.
-- **Images: use `Media::upload()` in the schema and `Media::url()` in the view.** Don't call `Storage::url()` yourself. `FileUpload` state isn't reliably a string, and `Media::url()` is where that's handled.
+- **Images: use `Media::upload()` in the schema and `Media::url()` in the view.** On a `FileUpload` of your own, wrap it in `Media::images()` instead of calling `->image()`, which checks nothing on the server inside the builder. Don't call `Storage::url()` yourself. `FileUpload` state isn't reliably a string, and `Media::url()` is where that's handled.
 
 The Blade view receives `$attributes` (already collapsed to the current locale), `$id`, `$locale`, `$editing`, `$children` and `$page`, the page being rendered.
 
@@ -206,6 +206,7 @@ namespace App\PageTypes;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Safi\Atelier\Media;
 use Safi\Atelier\PageTypes\BasePageType;
 
 class ServiceType extends BasePageType
@@ -230,7 +231,7 @@ class ServiceType extends BasePageType
     {
         return [
             Textarea::make('excerpt')->rows(2),
-            FileUpload::make('card_image')->image()->disk(config('atelier.media.disk')),
+            Media::images(FileUpload::make('card_image'))->disk(config('atelier.media.disk')),
             TextInput::make('starting_price')->numeric(),
         ];
     }

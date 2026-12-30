@@ -11,6 +11,7 @@ use Filament\Pages\Page as FilamentPage;
 use Filament\Schemas\Components\Tabs;
 use Filament\Schemas\Components\Tabs\Tab;
 use Illuminate\Support\Str;
+use Livewire\Attributes\Locked;
 use Safi\Atelier\MenuRegistry;
 use Safi\Atelier\MenuSource;
 use Safi\Atelier\Models\Menu;
@@ -63,7 +64,8 @@ class MenuManager extends FilamentPage
 
     public string $location = '';
 
-    /** The working item tree. Mirrors the row's `items` column. */
+    /** The working item tree. Mirrors the row's `items` column. Locked: only the server writes it. */
+    #[Locked]
     public array $tree = [];
 
     public function mount(): void

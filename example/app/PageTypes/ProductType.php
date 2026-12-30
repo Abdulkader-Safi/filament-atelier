@@ -9,6 +9,7 @@ use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
+use Safi\Atelier\Media;
 use Safi\Atelier\Models\Page;
 use Safi\Atelier\PageTypes\BasePageType;
 
@@ -45,9 +46,8 @@ class ProductType extends BasePageType
                 ->maxLength(180)
                 ->columnSpanFull(),
 
-            FileUpload::make('card_image')
+            Media::images(FileUpload::make('card_image'))
                 ->label('Card image')
-                ->image()
                 ->disk(config('atelier.media.disk'))
                 ->directory(config('atelier.media.directory').'/products')
                 ->visibility('public'),

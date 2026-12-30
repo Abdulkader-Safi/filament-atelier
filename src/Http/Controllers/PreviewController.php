@@ -20,6 +20,9 @@ class PreviewController
      */
     public function __invoke(Request $request, Page $page, string $locale): Response
     {
+        // Links signed before 1.2.3 had no expiry and would work forever.
+        abort_unless($request->has('expires'), 403);
+
         abort_unless(array_key_exists($locale, config('atelier.locales', [])), 404);
 
         app()->setLocale($locale);

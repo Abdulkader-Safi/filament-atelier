@@ -156,7 +156,7 @@ it('injects the editor script into the preview, whatever layout the page uses', 
     // A layout in the host app that knows nothing about the editor.
     $page->update(['layout' => 'docs']);
 
-    get(URL::signedRoute('atelier.preview', ['page' => $page->getKey(), 'locale' => 'en'], absolute: false))
+    get(URL::temporarySignedRoute('atelier.preview', now()->addHour(), ['page' => $page->getKey(), 'locale' => 'en'], absolute: false))
         ->assertOk()
         ->assertSee('data-atelier-preview', escape: false)
         ->assertSee("type: 'navigate'", escape: false);

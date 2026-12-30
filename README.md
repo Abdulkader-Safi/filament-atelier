@@ -169,7 +169,7 @@ Semantic versioning, and this is the surface it applies to. Anything not listed 
 | `Safi\Atelier\PageType` | The interface a page type implements, and `BasePageType`'s defaults |
 | `Safi\Atelier\AtelierPlugin` | `blocks()`, `pageTypes()`, `layouts()`, `menuLocations()`, `menuSources()`, `sitemap()`, `experimental()` |
 | `Safi\Atelier\Models\Page` | `draft()`, `published()`, `publish()`, `unpublish()`, `slug()`, `setSlugs()`, `url()`, `data()`, `children()`, `seo()`, `isPublished()` |
-| `Safi\Atelier\Media` | `upload()` and `url()` |
+| `Safi\Atelier\Media` | `upload()`, `images()` and `url()` |
 | `Safi\Atelier\Url` | `safe()`, for a client-supplied URL going into an `href` |
 | `Safi\Atelier\Tokens` | `options()`, `resolve()`, `all()` |
 | `Safi\Atelier\MenuSource` | The interface, and `Menu::treeFor()`, `Menu::label()`, `Menu::url()` |
