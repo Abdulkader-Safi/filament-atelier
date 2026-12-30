@@ -8,11 +8,23 @@ breaks is called out under **Breaking** with what to do about it.
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-12-30
+
+A security fix for the rich text block. Update every site.
+
+```bash
+composer update safi/filament-atelier
+php artisan view:clear     # drops the compiled copy of the old view
+```
+
+No migration, no config change.
+
 ### Security
 
 - The rich text block sanitises its body when it renders, using Filament's HTML sanitizer.
   Scripts, event handlers and `javascript:` links are removed. If your app has its own block
   view that prints rich text with `{!! !!}`, wrap the value in `Str::sanitizeHtml()`.
+  Reported by Ugur Celik (@ucsurf) (#11).
 
 ## [1.2.1] - 2026-12-20
 
@@ -871,7 +883,8 @@ the reason the plugin exists.
   Packagist read `composer.json` from the root, and nothing could install it from a
   subdirectory.
 
-[unreleased]: https://github.com/Abdulkader-Safi/filament-atelier/compare/v1.2.1...HEAD
+[unreleased]: https://github.com/Abdulkader-Safi/filament-atelier/compare/v1.2.2...HEAD
+[1.2.2]: https://github.com/Abdulkader-Safi/filament-atelier/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/Abdulkader-Safi/filament-atelier/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/Abdulkader-Safi/filament-atelier/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/Abdulkader-Safi/filament-atelier/compare/v1.0.0...v1.1.0
