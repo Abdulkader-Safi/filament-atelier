@@ -8,6 +8,12 @@ breaks is called out under **Breaking** with what to do about it.
 
 ## [Unreleased]
 
+### Security
+
+- The rich text block sanitises its body when it renders, using Filament's HTML sanitizer.
+  Scripts, event handlers and `javascript:` links are removed. If your app has its own block
+  view that prints rich text with `{!! !!}`, wrap the value in `Str::sanitizeHtml()`.
+
 ## [1.2.1] - 2026-12-20
 
 Package code is the same as 1.2.0. No migration, no config change, nothing to re-publish.

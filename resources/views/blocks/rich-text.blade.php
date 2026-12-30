@@ -8,7 +8,8 @@
 
         @if ($body = $attributes['body'] ?? null)
             <div class="mt-6 space-y-4 text-pretty text-neutral-700 leading-relaxed">
-                {!! $body !!}
+                {{-- Sanitised here, not on save, so imports, old revisions and crafted requests are covered too. --}}
+                {!! \Illuminate\Support\Str::sanitizeHtml($body) !!}
             </div>
         @endif
     </div>
