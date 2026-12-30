@@ -279,8 +279,11 @@ that file was written and are not blocked now: the sitemap and the JSON-LD graph
       Laravel's `url` validation rule on the field, because it rejects `/about`, which is
       the common case.
 
-- [ ] **Make `{!! $body !!}` in `blocks/rich-text.blade.php` safe in Atelier rather than in
-      a dependency.** It is safe today only because Filament's `RichEditorStateCast`
+- [x] **Make `{!! $body !!}` in `blocks/rich-text.blade.php` safe in Atelier rather than in
+      a dependency.** Fixed 30 Dec 2026: the view runs the body through `Str::sanitizeHtml()`.
+      `$tree` is still not `#[Locked]`.
+
+      Original note: it is safe today only because Filament's `RichEditorStateCast`
       round-trips the value through TipTap, which rebuilds it from registered nodes with
       the text escaped. That protection covers the form path and nothing else.
       `PageEditor::$tree` is a plain public Livewire property with no `#[Locked]`, so a
